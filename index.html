@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOTP 2FA — 2FA codes in your browser</title>
+<meta name="description" content="TOTP 2FA: two-factor codes in Chrome, Edge and Brave. Encrypted with your master password, automatic encrypted backup to pCloud, unlock with Touch ID.">
+<meta property="og:title" content="TOTP 2FA"><meta property="og:image" content="img/og.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#fff;--fg:#0f1b3d;--muted:#56607a;--card:#f4f7ff;--line:#dfe5f3;--accent:#2563EB}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1424;--fg:#e8ecf7;--muted:#9aa5c0;--card:#161e33;--line:#263152;--accent:#5b8cff}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--accent)}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:inherit;text-decoration:none}.brand img{width:34px;height:34px}
+.langs{display:flex;gap:4px}.langs button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:4px 9px;font:inherit;font-size:14px;cursor:pointer}.langs button.on{color:var(--fg);border-color:var(--accent)}
+.hero{padding:50px 0 30px;text-align:center}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}.hero p{font-size:20px;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px}.btn svg{width:20px;height:20px}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.shot{display:block;width:100%;max-width:960px;margin:34px auto 0;border-radius:14px;box-shadow:0 20px 60px rgba(15,27,61,.18);border:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:60px 0}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.f svg{width:28px;height:28px;color:var(--accent)}.f h3{margin:10px 0 6px;font-size:18px}.f p{margin:0;color:var(--muted);font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="img/icoon.svg" alt="">TOTP 2FA</a><div class="langs" id="langs"></div></header>
+<section class="hero">
+  <h1 data-t="h"></h1><p data-t="sub"></p>
+  <a class="btn" id="store" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="install"></span></a>
+  <div class="note" data-t="browsers"></div>
+  <img class="shot" id="shot1" alt="">
+</section>
+<section class="feat" id="feat"></section>
+<img class="shot" id="shot2" alt="" style="margin-bottom:60px">
+<footer><span>© 2026 Fixwell</span><a href="privacy.html" data-t="privacy"></a></footer>
+</div>
+<script>
+// Link naar de Chrome Web Store: invullen zodra de extensie gepubliceerd is.
+const STORE_URL = '';
+const I = {
+  site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A7 7 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/>',
+  finger:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01M20 20h-3v-3"/>',
+  globe:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+};
+const T = {
+ nl:{h:'Je 2FA-codes, gewoon in je browser',sub:'TOTP 2FA bewaart je tweestapscodes versleuteld in Chrome, Edge of Brave. Met automatische versleutelde back-up naar pCloud en ontgrendelen met Touch ID.',install:'Installeren uit de Chrome Web Store',browsers:'Voor Chrome, Edge en Brave',privacy:'Privacyverklaring',
+  f:[['site','Huidige site bovenaan','De codes van de website waarop je zit, staan meteen bovenaan. Eén klik kopieert de code.'],['lock','Versleuteld','AES-256 met een sleutel uit je hoofdwachtwoord. Zonder dat wachtwoord kan niemand de kluis openen.'],['cloud','Back-up naar pCloud','Na elke wijziging een versleutelde back-up naar je eigen pCloud. Herstellen kan altijd.'],['finger','Touch ID','Ontgrendelen met je vingerafdruk op de Mac, via de Secure Enclave.'],['qr','Snel toevoegen','QR-code op de pagina scannen, een screenshot kiezen of overzetten uit Google Authenticator.'],['globe','In je eigen taal','Nederlands, Engels, Frans en Duits.']]},
+ en:{h:'Your 2FA codes, right in your browser',sub:'TOTP 2FA keeps your two-factor codes encrypted in Chrome, Edge or Brave. With automatic encrypted backup to pCloud and unlocking with Touch ID.',install:'Install from the Chrome Web Store',browsers:'For Chrome, Edge and Brave',privacy:'Privacy policy',
+  f:[['site','Current site on top','Codes for the website you are on are shown first. One click copies the code.'],['lock','Encrypted','AES-256 with a key from your master password. Without it nobody can open the vault.'],['cloud','Backup to pCloud','An encrypted backup to your own pCloud after every change. Restore any time.'],['finger','Touch ID','Unlock with your fingerprint on a Mac, through the Secure Enclave.'],['qr','Quick to add','Scan the QR code on the page, pick a screenshot, or move over from Google Authenticator.'],['globe','In your language','English, Dutch, French and German.']]},
+ fr:{h:'Vos codes 2FA, directement dans le navigateur',sub:'TOTP 2FA garde vos codes de double authentification chiffrés dans Chrome, Edge ou Brave. Avec sauvegarde chiffrée automatique vers pCloud et déverrouillage avec Touch ID.',install:'Installer depuis le Chrome Web Store',browsers:'Pour Chrome, Edge et Brave',privacy:'Politique de confidentialité',
+  f:[['site','Le site actuel en haut','Les codes du site que vous visitez apparaissent en premier. Un clic copie le code.'],['lock','Chiffré','AES-256 avec une clé issue de votre mot de passe principal. Sans lui, personne n’ouvre le coffre.'],['cloud','Sauvegarde sur pCloud','Une sauvegarde chiffrée vers votre propre pCloud après chaque modification.'],['finger','Touch ID','Déverrouillez avec votre empreinte sur Mac, via la Secure Enclave.'],['qr','Ajout rapide','Scannez le QR code de la page, choisissez une capture ou importez depuis Google Authenticator.'],['globe','Dans votre langue','Français, anglais, néerlandais et allemand.']]},
+ de:{h:'Ihre 2FA-Codes, direkt im Browser',sub:'TOTP 2FA speichert Ihre Zwei-Faktor-Codes verschlüsselt in Chrome, Edge oder Brave. Mit automatischem verschlüsseltem Backup in pCloud und Entsperren per Touch ID.',install:'Im Chrome Web Store installieren',browsers:'Für Chrome, Edge und Brave',privacy:'Datenschutzerklärung',
+  f:[['site','Aktuelle Website oben','Die Codes der Website, auf der Sie sind, stehen ganz oben. Ein Klick kopiert den Code.'],['lock','Verschlüsselt','AES-256 mit einem Schlüssel aus Ihrem Master-Passwort. Ohne es öffnet niemand den Tresor.'],['cloud','Backup in pCloud','Nach jeder Änderung ein verschlüsseltes Backup in Ihrer eigenen pCloud.'],['finger','Touch ID','Entsperren per Fingerabdruck am Mac, über die Secure Enclave.'],['qr','Schnell hinzufügen','QR-Code auf der Seite scannen, Screenshot wählen oder aus dem Google Authenticator umziehen.'],['globe','In Ihrer Sprache','Deutsch, Englisch, Französisch und Niederländisch.']]},
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+function set(L) {
+  const t = T[L]; document.documentElement.lang = L; localStorage.setItem('lang', L);
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
+  document.title = 'TOTP 2FA — ' + t.h;
+  document.getElementById('feat').innerHTML = t.f.map(([i, h, p]) => `<div class="f">${svg(i)}<h3>${h}</h3><p>${p}</p></div>`).join('');
+  for (const n of [1, 2]) { const im = document.getElementById('shot' + n); im.src = `img/screenshot-${n}-${L}.png`; im.alt = t.h; }
+  document.querySelectorAll('#langs button').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
+}
+document.getElementById('langs').innerHTML = Object.keys(T).map((l) => `<button data-l="${l}">${l.toUpperCase()}</button>`).join('');
+document.getElementById('langs').addEventListener('click', (e) => { if (e.target.dataset.l) set(e.target.dataset.l); });
+if (STORE_URL) { const s = document.getElementById('store'); s.href = STORE_URL; s.hidden = false; }
+const nav = (navigator.language || 'en').slice(0, 2);
+set(localStorage.getItem('lang') || (T[nav] ? nav : 'en'));
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOTP 2FA — privacy policy / privacyverklaring</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#222}@media(prefers-color-scheme:dark){body{background:#151515;color:#ddd}}h1{font-size:1.5em}h2{font-size:1.1em;margin-top:1.6em}hr{margin:40px 0;border:0;border-top:1px solid #8884}nav{margin-bottom:20px}</style>
+</head><body>
+<nav><a href="./">TOTP 2FA</a> · <a href="#en">English</a> · <a href="#nl">Nederlands</a></nav>
+<section lang="en" id="en">
+<h1>TOTP 2FA — privacy policy</h1>
+<p>Last updated: 15 December 2026.</p>
+<h2>What the extension stores</h2>
+<p>The extension stores your 2FA secrets (TOTP), account names and settings <strong>only locally in your browser</strong>. The vault is encrypted with AES-256-GCM; the key is derived from your master password (PBKDF2-SHA256, 600,000 iterations). Without the master password the vault cannot be opened, not even by the developer.</p>
+<h2>What leaves the browser</h2>
+<ul>
+<li><strong>pCloud backup (optional):</strong> if you connect pCloud yourself, the extension uploads the <em>encrypted</em> vault to your own pCloud account. pCloud never receives unencrypted data.</li>
+<li><strong>Touch ID (optional, macOS):</strong> the extension talks to a helper app on your own Mac via native messaging. Nothing goes over the internet.</li>
+<li><strong>Pro license (optional):</strong> when you activate a license key, the extension sends only that key and the name "TOTP 2FA" to Lemon Squeezy (our payment provider) to check it. When you remove the key, it tells Lemon Squeezy to release it. Your codes and vault are never sent. Payment itself happens on the Lemon Squeezy website, under their privacy policy.</li>
+</ul>
+<p>There is no developer server, no analytics, no tracking and no advertising. No data is sold or shared with third parties (apart from the license key above, if you use Pro).</p>
+<h2>Permissions</h2>
+<ul>
+<li><code>storage</code>: keep the encrypted vault and settings.</li>
+<li><code>activeTab</code>: the domain of the current tab to show the matching accounts first, and on your request read a QR code on the page.</li>
+<li><code>identity</code> and access to <code>*.pcloud.com</code>: sign in to and back up to pCloud.</li>
+<li><code>alarms</code>: automatic locking and scheduling backups.</li>
+<li><code>nativeMessaging</code>: the optional Touch ID helper app.</li>
+<li>Access to <code>api.lemonsqueezy.com</code>: check a Pro license key, only when you activate or remove one.</li>
+</ul>
+<h2>Contact</h2>
+<p>Questions: through the contact address on the extension's page in the Chrome Web Store.</p>
+</section>
+<hr>
+<section lang="nl" id="nl">
+<h1>TOTP 2FA — privacyverklaring</h1>
+<p>Laatst bijgewerkt: 15 december 2026.</p>
+<h2>Wat de extensie bewaart</h2>
+<p>De extensie bewaart je 2FA-geheimen (TOTP), accountnamen en instellingen <strong>enkel lokaal in je browser</strong>. De kluis is versleuteld met AES-256-GCM; de sleutel wordt afgeleid van je hoofdwachtwoord (PBKDF2-SHA256, 600&nbsp;000 iteraties). Zonder hoofdwachtwoord is de kluis niet te openen, ook niet door de ontwikkelaar.</p>
+<h2>Wat er de browser verlaat</h2>
+<ul>
+<li><strong>pCloud-back-up (optioneel):</strong> als je zelf pCloud koppelt, uploadt de extensie de <em>versleutelde</em> kluis naar jouw eigen pCloud-account. pCloud ontvangt nooit onversleutelde gegevens.</li>
+<li><strong>Touch ID (optioneel, macOS):</strong> de extensie praat via native messaging met een hulpapp op je eigen Mac. Er gaat niets over het internet.</li>
+<li><strong>Pro-licentie (optioneel):</strong> als je een licentiesleutel activeert, stuurt de extensie enkel die sleutel en de naam "TOTP 2FA" naar Lemon Squeezy (onze betaaldienst) om hem te controleren. Verwijder je de sleutel, dan meldt ze dat aan Lemon Squeezy zodat hij vrijkomt. Je codes en kluis worden nooit verstuurd. Betalen gebeurt op de website van Lemon Squeezy, onder hun privacybeleid.</li>
+</ul>
+<p>Er is geen server van de ontwikkelaar, geen analytics, geen tracking en geen advertenties. Er worden geen gegevens verkocht of met derden gedeeld (behalve de licentiesleutel hierboven, als je Pro gebruikt).</p>
+<h2>Rechten</h2>
+<ul>
+<li><code>storage</code>: de versleutelde kluis en instellingen bewaren.</li>
+<li><code>activeTab</code>: het domein van het huidige tabblad om de juiste accounts bovenaan te tonen, en op jouw vraag een QR-code op de pagina lezen.</li>
+<li><code>identity</code> en toegang tot <code>*.pcloud.com</code>: inloggen bij en back-uppen naar pCloud.</li>
+<li><code>alarms</code>: automatisch vergrendelen en back-ups plannen.</li>
+<li><code>nativeMessaging</code>: de optionele Touch ID-hulpapp.</li>
+<li>Toegang tot <code>api.lemonsqueezy.com</code>: een Pro-licentiesleutel controleren, enkel bij activeren of verwijderen.</li>
+</ul>
+<h2>Contact</h2>
+<p>Vragen: via het contactadres op de pagina van de extensie in de Chrome Web Store.</p>
+</section>
+</body></html>
