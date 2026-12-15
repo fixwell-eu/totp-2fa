@@ -14,7 +14,7 @@
 <li><strong>Cloud backup (optional):</strong> if you connect Google Drive, OneDrive, Dropbox or pCloud yourself, the extension uploads the <em>encrypted</em> vault to your own account there. With Google Drive it can only see the files it created itself; with OneDrive, Dropbox and pCloud only its own app folder. These services never receive unencrypted data.</li>
 <li><strong>Files and exports (optional):</strong> local backups and exports (for example for Bitwarden) are only saved to your own computer when you click the button. Nothing is sent.</li>
 <li><strong>Touch ID (optional, macOS):</strong> the extension talks to a helper app on your own Mac via native messaging. Nothing goes over the internet.</li>
-<li><strong>Pro license (optional):</strong> when you activate a license key, the extension sends only that key and the name "Browser 2FA" to Lemon Squeezy (our payment provider) to check it. When you remove the key, it tells Lemon Squeezy to release it. Your codes and vault are never sent. Payment itself happens on the Lemon Squeezy website, under their privacy policy.</li>
+<li><strong>Pro license (optional):</strong> when you activate a license key, the extension sends only that key and a device name (for example "Browser 2FA · Brave · macOS") to Polar (polar.sh, our payment provider) to check it and count it towards the device limit. When you remove the key, it tells Polar to release it. Your codes and vault are never sent. Payment itself happens on the Polar website, under their privacy policy.</li>
 </ul>
 <p>There is no developer server, no analytics, no tracking and no advertising. No data is sold or shared with third parties (apart from the license key above, if you use Pro).</p>
 <h2>Permissions</h2>
@@ -25,7 +25,7 @@
 <li>Optional access to <code>www.googleapis.com</code>, <code>api.dropboxapi.com</code> and <code>content.dropboxapi.com</code>, and for OneDrive <code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code>, <code>*.1drv.com</code> and <code>*.sharepoint.com</code> (download links): only asked for when you connect that cloud; back up to and restore from there.</li>
 <li><code>alarms</code>: automatic locking and scheduling backups.</li>
 <li><code>nativeMessaging</code>: the optional Touch ID helper app.</li>
-<li>Access to <code>api.lemonsqueezy.com</code>: check a Pro license key, only when you activate or remove one.</li>
+<li>Access to <code>api.polar.sh</code>: check a Pro license key, only when you activate or remove one.</li>
 </ul>
 <h2>Contact</h2>
 <p>Questions: through the contact address on the extension's page in the Chrome Web Store.</p>
@@ -41,7 +41,7 @@
 <li><strong>Cloud-back-up (optioneel):</strong> als je zelf Google Drive, OneDrive, Dropbox of pCloud koppelt, uploadt de extensie de <em>versleutelde</em> kluis naar jouw eigen account daar. Bij Google Drive ziet ze enkel de bestanden die ze zelf maakte; bij OneDrive, Dropbox en pCloud enkel haar eigen app-map. Deze diensten ontvangen nooit onversleutelde gegevens.</li>
 <li><strong>Bestanden en exports (optioneel):</strong> lokale back-ups en exports (bv. voor Bitwarden) worden enkel op je eigen computer bewaard als je op de knop klikt. Er wordt niets verstuurd.</li>
 <li><strong>Touch ID (optioneel, macOS):</strong> de extensie praat via native messaging met een hulpapp op je eigen Mac. Er gaat niets over het internet.</li>
-<li><strong>Pro-licentie (optioneel):</strong> als je een licentiesleutel activeert, stuurt de extensie enkel die sleutel en de naam "Browser 2FA" naar Lemon Squeezy (onze betaaldienst) om hem te controleren. Verwijder je de sleutel, dan meldt ze dat aan Lemon Squeezy zodat hij vrijkomt. Je codes en kluis worden nooit verstuurd. Betalen gebeurt op de website van Lemon Squeezy, onder hun privacybeleid.</li>
+<li><strong>Pro-licentie (optioneel):</strong> als je een licentiesleutel activeert, stuurt de extensie enkel die sleutel en een toestelnaam (bv. "Browser 2FA · Brave · macOS") naar Polar (polar.sh, onze betaaldienst) om hem te controleren. Verwijder je de sleutel, dan meldt ze dat aan Polar zodat hij vrijkomt. Je codes en kluis worden nooit verstuurd. Betalen gebeurt op de website van Polar, onder hun privacybeleid.</li>
 </ul>
 <p>Er is geen server van de ontwikkelaar, geen analytics, geen tracking en geen advertenties. Er worden geen gegevens verkocht of met derden gedeeld (behalve de licentiesleutel hierboven, als je Pro gebruikt).</p>
 <h2>Rechten</h2>
@@ -52,7 +52,7 @@
 <li>Optionele toegang tot <code>www.googleapis.com</code>, <code>api.dropboxapi.com</code> en <code>content.dropboxapi.com</code>, en voor OneDrive <code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code>, <code>*.1drv.com</code> en <code>*.sharepoint.com</code> (downloadlinks): pas gevraagd als je die cloud koppelt; back-uppen naar en herstellen van daar.</li>
 <li><code>alarms</code>: automatisch vergrendelen en back-ups plannen.</li>
 <li><code>nativeMessaging</code>: de optionele Touch ID-hulpapp.</li>
-<li>Toegang tot <code>api.lemonsqueezy.com</code>: een Pro-licentiesleutel controleren, enkel bij activeren of verwijderen.</li>
+<li>Toegang tot <code>api.polar.sh</code>: een Pro-licentiesleutel controleren, enkel bij activeren of verwijderen.</li>
 </ul>
 <h2>Contact</h2>
 <p>Vragen: via het contactadres op de pagina van de extensie in de Chrome Web Store.</p>
