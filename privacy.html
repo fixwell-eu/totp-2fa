@@ -11,7 +11,8 @@
 <p>The extension stores your 2FA secrets (TOTP), account names and settings <strong>only locally in your browser</strong>. The vault is encrypted with AES-256-GCM; the key is derived from your master password (PBKDF2-SHA256, 600,000 iterations). Without the master password the vault cannot be opened, not even by the developer.</p>
 <h2>What leaves the browser</h2>
 <ul>
-<li><strong>pCloud backup (optional):</strong> if you connect pCloud yourself, the extension uploads the <em>encrypted</em> vault to your own pCloud account. pCloud never receives unencrypted data.</li>
+<li><strong>Cloud backup (optional):</strong> if you connect pCloud, Google Drive or Dropbox yourself, the extension uploads the <em>encrypted</em> vault to your own account there. With Google Drive it can only see the files it created itself; with pCloud and Dropbox only its own app folder. These services never receive unencrypted data.</li>
+<li><strong>Files and exports (optional):</strong> local backups and exports (for example for Bitwarden) are only saved to your own computer when you click the button. Nothing is sent.</li>
 <li><strong>Touch ID (optional, macOS):</strong> the extension talks to a helper app on your own Mac via native messaging. Nothing goes over the internet.</li>
 <li><strong>Pro license (optional):</strong> when you activate a license key, the extension sends only that key and the name "TOTP 2FA" to Lemon Squeezy (our payment provider) to check it. When you remove the key, it tells Lemon Squeezy to release it. Your codes and vault are never sent. Payment itself happens on the Lemon Squeezy website, under their privacy policy.</li>
 </ul>
@@ -21,6 +22,7 @@
 <li><code>storage</code>: keep the encrypted vault and settings.</li>
 <li><code>activeTab</code>: the domain of the current tab to show the matching accounts first, and on your request read a QR code on the page.</li>
 <li><code>identity</code> and access to <code>*.pcloud.com</code>: sign in to and back up to pCloud.</li>
+<li>Optional access to <code>www.googleapis.com</code>, <code>api.dropboxapi.com</code> and <code>content.dropboxapi.com</code>: only asked for when you connect Google Drive or Dropbox; back up to and restore from there.</li>
 <li><code>alarms</code>: automatic locking and scheduling backups.</li>
 <li><code>nativeMessaging</code>: the optional Touch ID helper app.</li>
 <li>Access to <code>api.lemonsqueezy.com</code>: check a Pro license key, only when you activate or remove one.</li>
@@ -36,7 +38,8 @@
 <p>De extensie bewaart je 2FA-geheimen (TOTP), accountnamen en instellingen <strong>enkel lokaal in je browser</strong>. De kluis is versleuteld met AES-256-GCM; de sleutel wordt afgeleid van je hoofdwachtwoord (PBKDF2-SHA256, 600&nbsp;000 iteraties). Zonder hoofdwachtwoord is de kluis niet te openen, ook niet door de ontwikkelaar.</p>
 <h2>Wat er de browser verlaat</h2>
 <ul>
-<li><strong>pCloud-back-up (optioneel):</strong> als je zelf pCloud koppelt, uploadt de extensie de <em>versleutelde</em> kluis naar jouw eigen pCloud-account. pCloud ontvangt nooit onversleutelde gegevens.</li>
+<li><strong>Cloud-back-up (optioneel):</strong> als je zelf pCloud, Google Drive of Dropbox koppelt, uploadt de extensie de <em>versleutelde</em> kluis naar jouw eigen account daar. Bij Google Drive ziet ze enkel de bestanden die ze zelf maakte; bij pCloud en Dropbox enkel haar eigen app-map. Deze diensten ontvangen nooit onversleutelde gegevens.</li>
+<li><strong>Bestanden en exports (optioneel):</strong> lokale back-ups en exports (bv. voor Bitwarden) worden enkel op je eigen computer bewaard als je op de knop klikt. Er wordt niets verstuurd.</li>
 <li><strong>Touch ID (optioneel, macOS):</strong> de extensie praat via native messaging met een hulpapp op je eigen Mac. Er gaat niets over het internet.</li>
 <li><strong>Pro-licentie (optioneel):</strong> als je een licentiesleutel activeert, stuurt de extensie enkel die sleutel en de naam "TOTP 2FA" naar Lemon Squeezy (onze betaaldienst) om hem te controleren. Verwijder je de sleutel, dan meldt ze dat aan Lemon Squeezy zodat hij vrijkomt. Je codes en kluis worden nooit verstuurd. Betalen gebeurt op de website van Lemon Squeezy, onder hun privacybeleid.</li>
 </ul>
@@ -46,6 +49,7 @@
 <li><code>storage</code>: de versleutelde kluis en instellingen bewaren.</li>
 <li><code>activeTab</code>: het domein van het huidige tabblad om de juiste accounts bovenaan te tonen, en op jouw vraag een QR-code op de pagina lezen.</li>
 <li><code>identity</code> en toegang tot <code>*.pcloud.com</code>: inloggen bij en back-uppen naar pCloud.</li>
+<li>Optionele toegang tot <code>www.googleapis.com</code>, <code>api.dropboxapi.com</code> en <code>content.dropboxapi.com</code>: pas gevraagd als je Google Drive of Dropbox koppelt; back-uppen naar en herstellen van daar.</li>
 <li><code>alarms</code>: automatisch vergrendelen en back-ups plannen.</li>
 <li><code>nativeMessaging</code>: de optionele Touch ID-hulpapp.</li>
 <li>Toegang tot <code>api.lemonsqueezy.com</code>: een Pro-licentiesleutel controleren, enkel bij activeren of verwijderen.</li>
