@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browser 2FA — 2FA codes in your browser</title>
 <meta name="description" content="Browser 2FA: two-factor codes in Chrome, Edge and Brave. Encrypted with your master password, automatic encrypted backup to Google Drive, OneDrive, Dropbox or pCloud, unlock with Touch ID.">
-<meta property="og:title" content="Browser 2FA"><meta property="og:image" content="img/og.png">
+<meta property="og:title" content="Browser 2FA"><meta property="og:image" content="img/og.png?v=0.9.12">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{--bg:#fff;--fg:#0f1b3d;--muted:#56607a;--card:#f4f7ff;--line:#dfe5f3;--accent:#2563EB}
@@ -62,7 +62,7 @@ function set(L) {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
   document.title = 'Browser 2FA — ' + t.h;
   document.getElementById('feat').innerHTML = t.f.map(([i, h, p]) => `<div class="f">${svg(i)}<h3>${h}</h3><p>${p}</p></div>`).join('');
-  for (const n of [1, 2]) { const im = document.getElementById('shot' + n); im.src = `img/screenshot-${n}-${L}.png`; im.alt = t.h; }
+  for (const n of [1, 2]) { const im = document.getElementById('shot' + n); im.src = `img/screenshot-${n}-${L}.png?v=0.9.12`; im.alt = t.h; }
   document.querySelectorAll('#langs button').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
 }
 document.getElementById('langs').innerHTML = Object.keys(T).map((l) => `<button data-l="${l}">${l.toUpperCase()}</button>`).join('');
